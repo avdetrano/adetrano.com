@@ -32,8 +32,8 @@ jobs:
             grep -rl __CONTACT_EMAIL__ _site | xargs sed -i "s|__CONTACT_EMAIL__|$CONTACT_EMAIL|g"
           fi
       - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
