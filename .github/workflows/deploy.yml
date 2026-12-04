@@ -23,6 +23,14 @@ jobs:
           mkdir _site
           unzip -q "$(ls *.zip | sort -V | tail -1)" -d _site
           touch _site/.nojekyll
+      - name: Fill in contact email
+        env:
+          CONTACT_EMAIL: ${{ vars.CONTACT_EMAIL }}
+        run: |
+          if grep -rq __CONTACT_EMAIL__ _site; then
+            if [ -z "$CONTACT_EMAIL" ]; then echo "Set the CONTACT_EMAIL repository variable first"; exit 1; fi
+            grep -rl __CONTACT_EMAIL__ _site | xargs sed -i "s|__CONTACT_EMAIL__|$CONTACT_EMAIL|g"
+          fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
